@@ -65,4 +65,4 @@ CMS = Content Management System
 
 C'est Wordpress sans le front / Thème.
 
-Nous on va utiliser Strapi pour créer notre API REST.
+Nous on va utiliser Strapi pour créer notre API REST.x
