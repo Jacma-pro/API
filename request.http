@@ -1,61 +1,77 @@
-
 ### TMDB
+@tmdbBase=https://api.themoviedb.org/3
+@tmdpToken=Bearer eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiI5MDY0N2I3NmE1MTE3NWI1NGZlYTIyYjRlZWFiZGM0OCIsIm5iZiI6MTc5NzMyNTUyNS4wNzIsInN1YiI6IjZiMjEwMmQ1NTMwMDI4OTlhMmY5MjY5MyIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.zN7_8X39ru93Tpg7BBJvTIohff_Yc7rbUoMNhYo1Nz0
 
 ### Discover movies
-GET https://api.themoviedb.org/3/discover/movie
-Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiI5MDY0N2I3NmE1MTE3NWI1NGZlYTIyYjRlZWFiZGM0OCIsIm5iZiI6MTc5NzMyNTUyNS4wNzIsInN1YiI6IjZiMjEwMmQ1NTMwMDI4OTlhMmY5MjY5MyIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.zN7_8X39ru93Tpg7BBJvTIohff_Yc7rbUoMNhYo1Nz0
+GET {{tmdbBase}}/discover/movie?title
+Authorization: {{tmdpToken}}
+
+### Search movies
+GET {{tmdbBase}}/search/movie?query=bienvenue chez les
+Authorization: {{tmdpToken}}
 
 ### Get movie by ID
-GET https://api.themoviedb.org/3/movie/1003596
-Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiI5MDY0N2I3NmE1MTE3NWI1NGZlYTIyYjRlZWFiZGM0OCIsIm5iZiI6MTc5NzMyNTUyNS4wNzIsInN1YiI6IjZiMjEwMmQ1NTMwMDI4OTlhMmY5MjY5MyIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.zN7_8X39ru93Tpg7BBJvTIohff_Yc7rbUoMNhYo1Nz0
+GET {{tmdbBase}}/movie/8265
+Authorization: {{tmdpToken}}
 
 ### Get movie credits by ID
-GET https://api.themoviedb.org/3/movie/1170608/credits
-Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiI5MDY0N2I3NmE1MTE3NWI1NGZlYTIyYjRlZWFiZGM0OCIsIm5iZiI6MTc5NzMyNTUyNS4wNzIsInN1YiI6IjZiMjEwMmQ1NTMwMDI4OTlhMmY5MjY5MyIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.zN7_8X39ru93Tpg7BBJvTIohff_Yc7rbUoMNhYo1Nz0
+GET {{tmdbBase}}/movie/8265/credits
+Authorization: {{tmdpToken}}
 
 ### Discover people
-GET https://api.themoviedb.org/3/discover/person
-Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiI5MDY0N2I3NmE1MTE3NWI1NGZlYTIyYjRlZWFiZGM0OCIsIm5iZiI6MTc5NzMyNTUyNS4wNzIsInN1YiI6IjZiMjEwMmQ1NTMwMDI4OTlhMmY5MjY5MyIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.zN7_8X39ru93Tpg7BBJvTIohff_Yc7rbUoMNhYo1Nz0
+GET {{tmdbBase}}/discover/person
+Authorization: {{tmdpToken}}
 
 
 ### STRAPI
 
+@strapiBase=http://localhost:1337/api
+@strapiToken=Bearer ac0ca239574c36a869e6f1249c73d7090dc7098e3bf5875e06db329f3c18a3040dc6c5b965ed11c04e3631746c6bb025e1749a3a3cb13a0bddd3239ef38943bee3f73250b79a86340db6b39db2e40282bb71735523840dc7185f1bb6903d1399755a00e2d7c2d472f0f8da972731da845ba6ef5d64c807d653287a381cf2bad8
+
 ### Movies
 
 ### Get all movies
-GET http://localhost:1337/api/movies
-Authorization: Bearer ac0ca239574c36a869e6f1249c73d7090dc7098e3bf5875e06db329f3c18a3040dc6c5b965ed11c04e3631746c6bb025e1749a3a3cb13a0bddd3239ef38943bee3f73250b79a86340db6b39db2e40282bb71735523840dc7185f1bb6903d1399755a00e2d7c2d472f0f8da972731da845ba6ef5d64c807d653287a381cf2bad8
+GET {{strapiBase}}/movies
 
 ### Create a movie
-POST http://localhost:1337/api/movies
-Authorization: Bearer ac0ca239574c36a869e6f1249c73d7090dc7098e3bf5875e06db329f3c18a3040dc6c5b965ed11c04e3631746c6bb025e1749a3a3cb13a0bddd3239ef38943bee3f73250b79a86340db6b39db2e40282bb71735523840dc7185f1bb6903d1399755a00e2d7c2d472f0f8da972731da845ba6ef5d64c807d653287a381cf2bad8
+POST {{strapiBase}}/movies
+Authorization: {{strapiToken}}
 Content-Type: application/json
 
 {
   "data": {
-    "title": "Dune: Part Three",
-    "description": "Nearly two decades after he seized control of the Imperium, Paul Atreides is now a ruthless Emperor, and must face the consequences of his reign as old allies return, terrifying new threats emerge, and betrayal lurks in every shadow. Haunted by visions of Imperial collapse and the reappearance of his long-lost love, Paul is drawn into a sweeping conspiracy, with Chani at the heart of its unfolding mystery. As enemies close in, Paul must confront the true cost of power and the fate of those he loves the most.",
-    "releaseDate": "2026-12-15",
-    "director": "Denis Villeneuve",
+    "title": "Welcome to the Sticks",
+    "description": "Although living a comfortable life in Salon-de-Provence, a charming town in the South of France, Julie has been feeling depressed for a while. To please her, Philippe Abrams, a post office administrator, her husband, tries to obtain a transfer to a seaside town, on the French Riviera, at any cost. The trouble is that he is caught red-handed while trying to scam an inspector. Philippe is immediately banished to the distant unheard of town of Bergues, in the Far North of France...",
+    "releaseDate": "2008-02-20",
+    "director": "Dany Boon",
     "actors": {
-      "connect": ["reqxkticlxdh4vco9kot8tkq", "reqxkticlxdh4vco9kot8tkq", "qdrjuyro14dv1a7jzcka24mw"]
+      "connect": ["r05okp0coyw245he1vpgbp2g", "wbyhqjb0wnsxujxx224xgodk", "no1din76c20omynqii9w8839"]
     }
   }
 }
 
+### Start with H
+GET {{strapiBase}}/movies?filters[title][$startsWith]=H
+
+### Get with actors (relation)
+GET {{strapiBase}}/movies?populate=actors
+
+### movie + only actors names
+GET {{strapiBase}}/movies?populate[actors][fields]=name
+
+
 ### Actors
 
 ### Get all actors
-GET http://localhost:1337/api/actors
-Authorization: Bearer ac0ca239574c36a869e6f1249c73d7090dc7098e3bf5875e06db329f3c18a3040dc6c5b965ed11c04e3631746c6bb025e1749a3a3cb13a0bddd3239ef38943bee3f73250b79a86340db6b39db2e40282bb71735523840dc7185f1bb6903d1399755a00e2d7c2d472f0f8da972731da845ba6ef5d64c807d653287a381cf2bad8
+GET {{strapiBase}}/actors
 
 ### Create an actor
-POST http://localhost:1337/api/actors
-Authorization: Bearer ac0ca239574c36a869e6f1249c73d7090dc7098e3bf5875e06db329f3c18a3040dc6c5b965ed11c04e3631746c6bb025e1749a3a3cb13a0bddd3239ef38943bee3f73250b79a86340db6b39db2e40282bb71735523840dc7185f1bb6903d1399755a00e2d7c2d472f0f8da972731da845ba6ef5d64c807d653287a381cf2bad8
+POST {{strapiBase}}/actors
+Authorization: {{strapiToken}}
 Content-Type: application/json
 
 {
   "data": {
-    "name": "Robert Davi"
+    "name": "Zoé Félix"
   }
 }
