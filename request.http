@@ -1,0 +1,52 @@
+
+### discover movies
+GET https://api.themoviedb.org/3/discover/movie
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiI5MDY0N2I3NmE1MTE3NWI1NGZlYTIyYjRlZWFiZGM0OCIsIm5iZiI6MTc5NzMyNTUyNS4wNzIsInN1YiI6IjZiMjEwMmQ1NTMwMDI4OTlhMmY5MjY5MyIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.zN7_8X39ru93Tpg7BBJvTIohff_Yc7rbUoMNhYo1Nz0
+
+### search a specific movie with id
+GET https://api.themoviedb.org/3/movie/1003596
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiI5MDY0N2I3NmE1MTE3NWI1NGZlYTIyYjRlZWFiZGM0OCIsIm5iZiI6MTc5NzMyNTUyNS4wNzIsInN1YiI6IjZiMjEwMmQ1NTMwMDI4OTlhMmY5MjY5MyIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.zN7_8X39ru93Tpg7BBJvTIohff_Yc7rbUoMNhYo1Nz0
+
+### search credits movie with id
+GET https://api.themoviedb.org/3/movie/1003596/credits
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiI5MDY0N2I3NmE1MTE3NWI1NGZlYTIyYjRlZWFiZGM0OCIsIm5iZiI6MTc5NzMyNTUyNS4wNzIsInN1YiI6IjZiMjEwMmQ1NTMwMDI4OTlhMmY5MjY5MyIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.zN7_8X39ru93Tpg7BBJvTIohff_Yc7rbUoMNhYo1Nz0
+
+### discover person
+GET https://api.themoviedb.org/3/discover/person
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiI5MDY0N2I3NmE1MTE3NWI1NGZlYTIyYjRlZWFiZGM0OCIsIm5iZiI6MTc5NzMyNTUyNS4wNzIsInN1YiI6IjZiMjEwMmQ1NTMwMDI4OTlhMmY5MjY5MyIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.zN7_8X39ru93Tpg7BBJvTIohff_Yc7rbUoMNhYo1Nz0
+
+### create a movie in strapi
+POST http://localhost:1337/api/movies
+Authorization: Bearer ac0ca239574c36a869e6f1249c73d7090dc7098e3bf5875e06db329f3c18a3040dc6c5b965ed11c04e3631746c6bb025e1749a3a3cb13a0bddd3239ef38943bee3f73250b79a86340db6b39db2e40282bb71735523840dc7185f1bb6903d1399755a00e2d7c2d472f0f8da972731da845ba6ef5d64c807d653287a381cf2bad8
+Content-Type: application/json
+
+{
+  "data": {
+    "title": "Avengers: Doomsday",
+    "description": "Beloved heroes from three distinct universes are set on a deadly collision course and face an existential threat unlike anything they've ever encountered.",
+    "releaseDate": "2026-12-15",
+    "director": "Joe Russo",
+    "actors": {
+      "connect": ["w5zejk8hpdoyamrqqyfhk405", "ycbqcyzpkb2n2h3hjucbmax3"]
+    }
+  }
+}
+
+### create an actor in strapi
+POST http://localhost:1337/api/actors
+Authorization: Bearer ac0ca239574c36a869e6f1249c73d7090dc7098e3bf5875e06db329f3c18a3040dc6c5b965ed11c04e3631746c6bb025e1749a3a3cb13a0bddd3239ef38943bee3f73250b79a86340db6b39db2e40282bb71735523840dc7185f1bb6903d1399755a00e2d7c2d472f0f8da972731da845ba6ef5d64c807d653287a381cf2bad8
+Content-Type: application/json
+
+{
+  "data": {
+    "name": "Robert Davi"
+  }
+}
+
+### Get movie Strapi
+GET http://localhost:1337/api/movies
+Authorization: Bearer ac0ca239574c36a869e6f1249c73d7090dc7098e3bf5875e06db329f3c18a3040dc6c5b965ed11c04e3631746c6bb025e1749a3a3cb13a0bddd3239ef38943bee3f73250b79a86340db6b39db2e40282bb71735523840dc7185f1bb6903d1399755a00e2d7c2d472f0f8da972731da845ba6ef5d64c807d653287a381cf2bad8
+
+### Get actors Strapi
+GET http://localhost:1337/api/actors
+Authorization: Bearer ac0ca239574c36a869e6f1249c73d7090dc7098e3bf5875e06db329f3c18a3040dc6c5b965ed11c04e3631746c6bb025e1749a3a3cb13a0bddd3239ef38943bee3f73250b79a86340db6b39db2e40282bb71735523840dc7185f1bb6903d1399755a00e2d7c2d472f0f8da972731da845ba6ef5d64c807d653287a381cf2bad8
