@@ -1,32 +1,35 @@
+@typeJson=application/json
+@bearer=Bearer
+
 ### TMDB
 @tmdbBase=https://api.themoviedb.org/3
-@tmdpToken=Bearer eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiI5MDY0N2I3NmE1MTE3NWI1NGZlYTIyYjRlZWFiZGM0OCIsIm5iZiI6MTc5NzMyNTUyNS4wNzIsInN1YiI6IjZiMjEwMmQ1NTMwMDI4OTlhMmY5MjY5MyIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.zN7_8X39ru93Tpg7BBJvTIohff_Yc7rbUoMNhYo1Nz0
+@tmdpToken=eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiI5MDY0N2I3NmE1MTE3NWI1NGZlYTIyYjRlZWFiZGM0OCIsIm5iZiI6MTc5NzMyNTUyNS4wNzIsInN1YiI6IjZiMjEwMmQ1NTMwMDI4OTlhMmY5MjY5MyIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.zN7_8X39ru93Tpg7BBJvTIohff_Yc7rbUoMNhYo1Nz0
 
 ### Discover movies
 GET {{tmdbBase}}/discover/movie?title
-Authorization: {{tmdpToken}}
+Authorization: {{bearer}} {{tmdpToken}}
 
 ### Search movies
 GET {{tmdbBase}}/search/movie?query=bienvenue chez les
-Authorization: {{tmdpToken}}
+Authorization: {{bearer}} {{tmdpToken}}
 
 ### Get movie by ID
 GET {{tmdbBase}}/movie/8265
-Authorization: {{tmdpToken}}
+Authorization: {{bearer}} {{tmdpToken}}
 
 ### Get movie credits by ID
 GET {{tmdbBase}}/movie/8265/credits
-Authorization: {{tmdpToken}}
+Authorization: {{bearer}} {{tmdpToken}}
 
 ### Discover people
 GET {{tmdbBase}}/discover/person
-Authorization: {{tmdpToken}}
+Authorization: {{bearer}} {{tmdpToken}}
 
 
 ### STRAPI
 
 @strapiBase=http://localhost:1337/api
-@strapiToken=Bearer ac0ca239574c36a869e6f1249c73d7090dc7098e3bf5875e06db329f3c18a3040dc6c5b965ed11c04e3631746c6bb025e1749a3a3cb13a0bddd3239ef38943bee3f73250b79a86340db6b39db2e40282bb71735523840dc7185f1bb6903d1399755a00e2d7c2d472f0f8da972731da845ba6ef5d64c807d653287a381cf2bad8
+@strapiToken=ac0ca239574c36a869e6f1249c73d7090dc7098e3bf5875e06db329f3c18a3040dc6c5b965ed11c04e3631746c6bb025e1749a3a3cb13a0bddd3239ef38943bee3f73250b79a86340db6b39db2e40282bb71735523840dc7185f1bb6903d1399755a00e2d7c2d472f0f8da972731da845ba6ef5d64c807d653287a381cf2bad8
 
 ### Movies
 
@@ -35,8 +38,8 @@ GET {{strapiBase}}/movies
 
 ### Create a movie
 POST {{strapiBase}}/movies
-Authorization: {{strapiToken}}
-Content-Type: application/json
+Authorization: {{bearer}} {{strapiToken}}
+Content-Type: {{typeJson}}
 
 {
   "data": {
@@ -67,11 +70,115 @@ GET {{strapiBase}}/actors
 
 ### Create an actor
 POST {{strapiBase}}/actors
-Authorization: {{strapiToken}}
-Content-Type: application/json
+Authorization: {{bearer}} {{strapiToken}}
+Content-Type: {{typeJson}}
 
 {
   "data": {
     "name": "Zoé Félix"
+  }
+}
+  
+
+
+### Auth
+
+### Register User
+POST {{strapiBase}}/auth/local/register
+Content-Type: {{typeJson}}
+
+{
+  "username": "toto",
+  "email": "toto@mail.com",
+  "password": "toto123"
+}
+
+@totoken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiIxIiwic2Vzc2lvbklkIjoiYmMwM2UyOTU5YWNkZjNkMDhjNGY4MDFhMTFmZDk2NGEiLCJ0eXBlIjoiYWNjZXNzIiwiaWF0IjoxNzk3NDE2MjgzLCJleHAiOjE3OTc0MTY4ODN9.jLTq5KaUNCHCyY1fzm4kinMezHZr3WyDcnfUT_GKE_w
+
+### Log In
+POST {{strapiBase}}/auth/local
+Content-Type: {{typeJson}}
+
+{
+  "identifier": "toto@mail.com",
+  "password": "toto123"
+}
+
+### Get public API with toto
+GET {{strapiBase}}/movies
+Authorization: {{bearer}} {{totoken}}
+
+### Create an actor with toto
+POST {{strapiBase}}/actors
+Authorization: {{bearer}} {{totoken}}
+Content-Type: {{typeJson}}
+
+{
+  "data": {
+    "name": "toto actor"
+  }
+}
+
+### It's me toto ?
+GET {{strapiBase}}/users/me
+Authorization: {{bearer}} {{totoken}}
+
+
+
+### Token
+
+@tomaToken=39cc2e821bb1b2baf132f9c5813b5826d4faba71e38df40ed1ab4b5101e667b6bafa68c3c3fd385c4aeed1fa4103455a8812721cf0e4925918660ba22bacea50e4eb69c849c55786f42819231142df6cc3c0a4d3dee6a9499f36b4498e8a9979cbd11f5ef9e17feb95b4ee91f1a60b4b1d9a608595cbd789b8190c01be1091ca
+
+### get movies with tomaToken
+GET {{strapiBase}}/movies
+Authorization: {{bearer}} {{tomaToken}}
+
+### Create an actor with tomaToken
+POST {{strapiBase}}/actors
+Authorization: {{bearer}} {{tomaToken}}
+Content-Type: {{typeJson}}
+
+{
+  "data": {
+    "name": "tomato is a Fruit"
+  }
+}
+
+### Create a movie with tomaToken (unauthorize)
+POST {{strapiBase}}/movies
+Authorization: {{bearer}} {{tomaToken}}
+Content-Type: {{typeJson}}
+
+{
+  "data": {
+    "title": "The legend of tomato town",
+    "releaseDate": "2026-12-16",
+    "director": "tomato Pizza",
+    "actors": {
+      "connect": ["bs0rw9ou2jdw5k3y8jm8j1f1"]
+    }
+  }
+}
+
+### Now tomaToken only works on car (get & create)
+
+### GET cars
+GET {{strapiBase}}/cars
+Authorization: {{bearer}} {{tomaToken}}
+
+### GET one car
+GET {{strapiBase}}/cars/isp3ynkdfoxm52zz7a2jdwwg
+Authorization: {{bearer}} {{tomaToken}}
+
+### Creat a new car
+POST {{strapiBase}}/cars
+Authorization: {{bearer}} {{tomaToken}}
+Content-Type: {{typeJson}}
+
+{
+  "data": {
+    "brand": "Renault",
+    "model": "Twngo 4",
+    "registration_plate": "HM-012-CF"
   }
 }
